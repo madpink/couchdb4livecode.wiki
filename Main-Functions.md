@@ -1,15 +1,15 @@
 ###Main Functions:
 
-####`couch.get(pFunk,pURL,pDB,pDocID,pParams,pOptions,pFormat)`
+###`couch.get(pFunk,pURL,pDB,pDocID,pParams,pOptions,pFormat)`
 * The couch.get function retrives a document, multiple documents, or information.
 
-####`couch.put(pFunk,pURL,pDB,pDoc,pParams,pOptions,pFormat)`
+###`couch.put(pFunk,pURL,pDB,pDoc,pParams,pOptions,pFormat)`
 * The couch.put function inserts a value or a document into a database.
 
-####`couch.post(pFunk,pURL,pDB,pDoc,pParams,pOptions,pFormat)`
+###`couch.post(pFunk,pURL,pDB,pDoc,pParams,pOptions,pFormat)`
 * The couch.post function inserts multiple documents or values into a database.
 
-####`couch.delete(pFunk,pURL,pDB,pDocID,pParams,pOptions,pFormat)`
+###`couch.delete(pFunk,pURL,pDB,pDocID,pParams,pOptions,pFormat)`
 * The couch.delete function deletes a document or database, or a config key.
 	* Note: the database is really deleted, however the document can still be retrieved if the id and rev are known.
 
