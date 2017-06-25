@@ -1,9 +1,3 @@
-# couchdb4livecode 
-
-Daybed - A Library for Apache CouchDB  version:  1.5.0  June 25, 2017
-
-Note:  FastJSON has been added to the library, with "fast." prefixed to the commands.
-
 ###Main Functions:
 
 ####`couch.get(pFunk,pURL,pDB,pDocID,pParams,pOptions,pFormat)`
