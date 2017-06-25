@@ -1,9 +1,7 @@
-# couchdb4livecode 
-
 Daybed - A Library for Apache CouchDB  version:  1.5.0  June 25, 2017
 
 There are 3 methods to use the Daybed library:
-1. The Main functions which give access to all CouchDB commands.
+1. [[The Main functions|Main-functions]] which give access to all CouchDB commands.
 2. The Quick functions which allow for quick access to essential functions.
 3. The Sync functions which synchronizes local documents with a database designated for the user.
 
