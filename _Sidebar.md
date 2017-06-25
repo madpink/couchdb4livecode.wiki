@@ -1,4 +1,5 @@
 [[Home|Home]]
 1. [[The Main functions|Main-functions]]
+* [[Examples of Main functions|Main-Functions:-Examples]]
 2. [[The Quick functions|Quick-functions]]
 3. [[The Sync functions|Sync-functions]]
