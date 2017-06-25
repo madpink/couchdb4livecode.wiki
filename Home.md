@@ -2,6 +2,9 @@
 
 Daybed - A Library for Apache CouchDB  version:  1.5.0  June 25, 2017
 
+There are 2 main ways to use the Daybed library:
+1. 
+
 Note:  FastJSON has been added to the library, with "fast." prefixed to the commands.
 
 I recommend using FastJSON over MergJSON because:
