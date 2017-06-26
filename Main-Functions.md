@@ -85,8 +85,7 @@ The couch.securedb function sets the "\_security" document for the specified dat
 * pMemberRoles: sets the given user roles up with member rights (read only)
 
 ####`couch.adduser(pURL,pUser,pPass,pOptions,pAddDB)`
-The couch.adduser function inserts a new record into the "\_users" database, optionally creates a database for the user, and 
-sets the new user as the admin and member (which makes that user the only one who can access it).
+The couch.adduser function inserts a new record into the "\_users" database, optionally creates a database for the user, and sets the new user as the admin and member (which makes that user the only one who can access it).
 * pUsername: Username of the person signing up.
 * pPassword: Password for the account
 * pOptions["roles"]: can be used to assign the user to roles, must be in a numbered array
