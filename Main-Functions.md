@@ -44,9 +44,9 @@
 
 * **pOptions** - (optional) header options, including authentication, config values and return format
 	* For Design Documents, use the following options:
-		* pOptions["ddocfunc"] for the function being called (info, view, show, list, update)
-		* pOptions["ddocname"] for the name of the specific function programmed in the ddoc
-		* pOptions["ddocxtend"] and pOptions["ddocxtend2"] for further extended URLs
+		* pOptions["ddoc"]["func"] for the function being called (info, view, show, list, update)
+		* pOptions["ddoc"]["name"] for the name of the specific function programmed in the ddoc
+		* pOptions["ddoc"]["otherid"] and pOptions["ddoc"]["otherfunc"] for further extended URLs
 	* For Authentication, use the following options:
 		* pOptions["authtype"] for the type of authentication being used (login, encoded, cookie)
 		* pOptions["authval"] with the login, encoded login or cookie value 
