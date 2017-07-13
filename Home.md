@@ -1,4 +1,4 @@
-Daybed - A Library for Apache CouchDB  version:  1.5.8  June 25, 2017
+Daybed - A Library for Apache CouchDB 
 
 There are 3 methods to use the Daybed library:
 1. [[The Main functions|Main-functions]] which give access to all CouchDB commands.
