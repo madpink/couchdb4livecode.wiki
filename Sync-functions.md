@@ -11,15 +11,15 @@ This is the first command that needs to be run. It creates the save stack, saves
 * pPrefix - (optional) prefix of the database name, default: "user"
 * pOther - (optional) array of other data to be saved in the user record (e.g. email address, secret question)
 * pConflict - (optional) how to handle conflicting updated: server, local, or duplicate, default: "server"
-** server: server's copy wins conflict
-** local: local copy wins conflict
-** duplicate: both copies are saved, one with a modified name
+ * server: server's copy wins conflict
+ * local: local copy wins conflict
+ * duplicate: both copies are saved, one with a modified name
 * pIDPrefix - (optional) prefix for the id number of each document, default: "user"
 * pApp - (optional) application name for searches, default: the same as pIDPrefix
 * pStyle - (optional) "ddoc", "changes1", "changes2", default: "ddoc"  
-** ddoc: uses the design document, filtered by the date (note: does not delete deleted documents from server)
-** changes1: uses the changes stream, only valid with CouchDB 1.1-1.6 (fastest)
-** changes2: uses the changes stream, valid with CouchDB 2.0 and later (takes longer)
+ * ddoc: uses the design document, filtered by the date (note: does not delete deleted documents from server)
+ * changes1: uses the changes stream, only valid with CouchDB 1.1-1.6 (fastest)
+ * changes2: uses the changes stream, valid with CouchDB 2.0 and later (takes longer)
 
 dbdb.stack.load pFileName pStackName pMainFolder pSubFolder
 Should be put in the "openStack" handler.
