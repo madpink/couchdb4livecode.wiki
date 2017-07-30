@@ -21,11 +21,16 @@ Opens save stack in the background and copies its contents to the main stack.
 * pSubFolder - a folder to be created in the main folder for the save file, defaults to pStackName above
 
 dbdb.stack.save pStackName pPropSet
-
+Should be put at least in the "closeStack".
+Copies the user data from the main stack to the save stack and saves it.
+* pStackName - name of the save stack
+* pPropSet
 
 dbdb.local.sync
+Begins the sync process between the data saved in the local stack and the user's CouchDB database.
 
 dbdb.local.setdoc pDoc
+Saves a document to the 
 
 dbdb.local.deletedoc pDocID
 
