@@ -15,11 +15,11 @@
 
 ###Function Parameters
 
-* **pFunk** (always required) Couch function being called, without the leading underscore, for example "all\_docs"
+* **pFunk** (always required) Couch function being called; the leading underscore can be omitted, for example "all\_docs"
 	* a list is included below of functions that have been tested
 	* there are four categories of functions:  system, database, document, design document
 
-* **pURL** (always required) the URL of the CouchDB installation, including "http://", the port numer and a trailing slash
+* **pURL** (always required) the URL of the CouchDB installation, including "http://" and the port number if applicable
 	* For example:   "http://192.168.23.42:5984/"
 	* With username/password:    "http://admin:trustno1@192.168.23.42:5984/"
 
@@ -48,7 +48,10 @@
 		* pOptions["ddoc"]["name"] for the name of the specific function programmed in the ddoc
 		* pOptions["ddoc"]["otherid"] and pOptions["ddoc"]["otherfunc"] for further extended URLs
 	* For Authentication, use the following options:
-		* pOptions["authtype"] for the type of authentication being used (login, encoded, cookie)
+		* pOptions["authtype"] for the type of authentication being used, valid values:
+			* "login" - default value if blank, must be in the format username:password
+			* "encoded" - base64 encoded version of username:password
+			* "cookie" - cookie-based login
 		* pOptions["authval"] with the login, encoded login or cookie value 
 	* To set the return format:
 		* pOptions["format"] with a valid format value (array, rawjson, prettyjson)
@@ -74,15 +77,14 @@
 
 ####`couch.getrev(pURL,pDB,pDocID,pOptions)`
 This function returns the most recent revision number for the specified document.
-This can be used to 
 
 ####`couch.securedb(pFunk,pURL,pDB,pOptions,pAdminNames,pAdminRoles,pMemberNames,pMemberRoles)`
 The couch.securedb function sets the "\_security" document for the specified database.
 * pFunk - "set" (replace current security), "add" adds user/roles to existing security, "delete" removes user/roles from existing
-* pAdminNames: sets the given names up with admin rights (read,write,delete)
-* pAdminRoles: sets the given user roles up with admin rights (read,write,delete)
-* pMemberNames: sets the given names up with member rights (read only)
-* pMemberRoles: sets the given user roles up with member rights (read only)
+* pAdminNames: sets the given names up with admin rights (read,write,delete all)
+* pAdminRoles: sets the given user roles up with admin rights (read,write,delete all)
+* pMemberNames: sets the given names up with member rights (read, write documents/read design documents)
+* pMemberRoles: sets the given user roles up with member rights (read, write documents/read design documents)
 
 ####`couch.adduser(pURL,pUser,pPass,pOptions,pAddDB)`
 The couch.adduser function inserts a new record into the "\_users" database, optionally creates a database for the user, and sets the new user as the admin and member (which makes that user the only one who can access it).
@@ -126,11 +128,14 @@ if the CouchDB URL requires authentication, it can be achieved in one of two way
 	* To use the standalone API:
 		* Must specify the revision number in pParams["rev"]
 		* Each attachment needs to be added seperately
-		* Use these options: pOptions["attachname"], pOptions["attachpath"], pOptions["attachmode"], pOptions["attachtype"] 
+		* Use these options: 
+			* pOptions["attachname"] - name of the file as saved to the document
+			* pOptions["attachpath"] - path to the file
+			* pOptions["attachmode"] - binary or text
+			* pOptions["attachtype"] - MIME type (will try to generate if blank)
 	* To add documents inline:
 		* Use the options" pOptions["attachments"] with a seperate key for each file
-		* If the document exists, the entire document needs to be reuploaded including the 
-
+		* If the document exists, the entire document needs to be reuploaded
 
 ###Return Format
 	* include pOptions["format"] with "array", "rawjson" or "prettyjson" for the return format
@@ -138,15 +143,7 @@ if the CouchDB URL requires authentication, it can be achieved in one of two way
 	* if pOptions["format"] is blank, then "preferredFormat" will be used
 	* if neither has a value, then "array" will be used
 
-* NOTE: a library for decoding and encoding JSON needs to be added, I recommend one of these:
-	* https://github.com/bhall2001/fastjson
-	* https://github.com/luxlogica/easyjson
-
-###To-Do List (Functions that still need to be implemented/tested)
-- doc/ddoc attachments (put)
-
 ###To-Do List (Extra functions)
-- Offline Syncable database
 - Couch based message queueing system
 - Daybed Toolbox
 - More backendian services
