@@ -37,22 +37,28 @@ Opens save stack in the background and copies its contents to the main stack.
 * pPropSet - (optional) name for the property set to save the data (useful for using the same data file for multiple apps), default: "daybedDB"
 
 **dbdb.stack.save** _pStackName pPropSet_
+
 Should be put at least in the "closeStack".
+
 Copies the user data from the main stack to the save stack and saves it.
 * pStackName - name of the save stack
 * pPropSet - the same as the one used in the load command (if applicable)
 
 **dbdb.local.sync**
+
 Begins the sync process between the data saved in the local stack and the user's CouchDB database.
 
 **dbdb.local.setdoc** _pDoc_
+
 Saves a document to the main property set and flags it as either new or changed.
 pDoc - array containing the full document
 
 **dbdb.local.deletedoc** _pDocID_
+
 Loads and saves a document, flagging it as deleted.
 pDocID - ID number of the document
 
 **dbdb.local.getdoc** _pDocID_
+
 Loads a document from the main property set.
 pDocID - ID number of the document
