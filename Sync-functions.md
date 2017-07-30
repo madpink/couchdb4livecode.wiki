@@ -17,9 +17,9 @@ This is the first command that needs to be run. It creates the save stack, saves
 * pIDPrefix - (optional) prefix for the id number of each document, default: "user"
 * pApp - (optional) application name for searches, default: the same as pIDPrefix
 * pStyle - (optional) "ddoc", "changes1", "changes2", default: "ddoc"  
- * ddoc: uses the design document, filtered by the date (note: does not delete deleted documents from server)
- * changes1: uses the changes stream, only valid with CouchDB 1.1-1.6 (fastest)
- * changes2: uses the changes stream, valid with CouchDB 2.0 and later (takes longer)
+   * ddoc: uses the design document, filtered by the date (note: does not delete deleted documents from server)
+   * changes1: uses the changes stream, only valid with CouchDB 1.1-1.6 (fastest)
+   * changes2: uses the changes stream, valid with CouchDB 2.0 and later (takes longer)
 
 dbdb.stack.load pFileName pStackName pMainFolder pSubFolder
 Should be put in the "openStack" handler.
