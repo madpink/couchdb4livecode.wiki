@@ -21,13 +21,17 @@ This is the first command that needs to be run. It creates the save stack, saves
    * changes1: uses the changes stream, only valid with CouchDB 1.1-1.6 (fastest)
    * changes2: uses the changes stream, valid with CouchDB 2.0 and later (takes longer)
 
-dbdb.stack.load pFileName pStackName pMainFolder pSubFolder
+**dbdb.stack.load** _pFileName pStackName pMainFolder pSubFolder pPropSet_
 Should be put in the "openStack" handler.
 Opens save stack in the background and copies its contents to the main stack.
 * pFileName - file name to use for the save stack
-* pStackName - name of the stack
-* pMainFolder - the main folder or specialFolder that the save stack will be saved in, for example "documents", "desktop", or "". Defaults to "".
-* pSubFolder - a folder to be created in the main folder for the save file, defaults to pStackName above
+* pStackName - name of the stack (for saving)
+* pMainFolder - (optional) the main folder or specialFolder that the save stack will be saved in. Defaults:
+   * Mac and Windows: defaults to "support"
+   * iOS and Android: defaults to "document"
+   * Linux and HTML5: defaults to "home"
+* pSubFolder - (optional) a folder to be created in the main folder for the save file, defaults to the short name of the stack
+* pPropSet - (optional) name for the property set to save the data (useful for using the same data file for multiple apps), default: "daybedDB"
 
 dbdb.stack.save pStackName pPropSet
 Should be put at least in the "closeStack".
