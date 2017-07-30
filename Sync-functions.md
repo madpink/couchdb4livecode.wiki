@@ -3,6 +3,7 @@ The sync functions save all the data to a property set of an external/invisible 
 The Sync commands:
 
 **dbdb.local.newuser** _pURL pUser pPass pAuth pPrefix pOther pConflict pIDPrefix pApp pStyle_
+
 This is the first command that needs to be run. It creates the save stack, saves all the necessary settings and creates the CouchDB user, user's database, installs the necessary design documents, and/or if there is already existing documents they are downloaded.
 * pURL - the URL including port number of the CouchDB installation, e.g. http://127.0.0.1:5984
 * pUser - User's username
@@ -22,7 +23,9 @@ This is the first command that needs to be run. It creates the save stack, saves
    * changes2: uses the changes stream, valid with CouchDB 2.0 and later (takes longer)
 
 **dbdb.stack.load** _pFileName pStackName pMainFolder pSubFolder pPropSet_
+
 Should be put in the "openStack" handler.
+
 Opens save stack in the background and copies its contents to the main stack.
 * pFileName - file name to use for the save stack
 * pStackName - name of the stack (for saving)
