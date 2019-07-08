@@ -1,19 +1,19 @@
-###Main Functions:
+## Main Functions:
 
-###`couch.get(pFunk,pURL,pDB,pDocID,pParams,pOptions,pFormat)`
+### `couch.get(pFunk,pURL,pDB,pDocID,pParams,pOptions,pFormat)`
 * The couch.get function retrives a document, multiple documents, or information.
 
-###`couch.put(pFunk,pURL,pDB,pDoc,pParams,pOptions,pFormat)`
+### `couch.put(pFunk,pURL,pDB,pDoc,pParams,pOptions,pFormat)`
 * The couch.put function inserts a value or a document into a database.
 
-###`couch.post(pFunk,pURL,pDB,pDoc,pParams,pOptions,pFormat)`
+### `couch.post(pFunk,pURL,pDB,pDoc,pParams,pOptions,pFormat)`
 * The couch.post function inserts multiple documents or values into a database.
 
-###`couch.delete(pFunk,pURL,pDB,pDocID,pParams,pOptions,pFormat)`
+### `couch.delete(pFunk,pURL,pDB,pDocID,pParams,pOptions,pFormat)`
 * The couch.delete function deletes a document or database, or a config key.
 	* Note: the database is really deleted, however the document can still be retrieved if the id and rev are known.
 
-###Function Parameters
+### Function Parameters
 
 * **pFunk** (always required) Couch function being called; the leading underscore can be omitted, for example "all\_docs"
 	* a list is included below of functions that have been tested
@@ -73,12 +73,12 @@
 		* pOptions["attachment"] with the file name in DB
 		* pOptions["destination"] with the destination location (include filename)		
 		
-###Other Functions/Parameters
+### Other Functions/Parameters
 
-####`couch.getrev(pURL,pDB,pDocID,pOptions)`
+#### `couch.getrev(pURL,pDB,pDocID,pOptions)`
 This function returns the most recent revision number for the specified document.
 
-####`couch.securedb(pFunk,pURL,pDB,pOptions,pAdminNames,pAdminRoles,pMemberNames,pMemberRoles)`
+#### `couch.securedb(pFunk,pURL,pDB,pOptions,pAdminNames,pAdminRoles,pMemberNames,pMemberRoles)`
 The couch.securedb function sets the "\_security" document for the specified database.
 * pFunk - "set" (replace current security), "add" adds user/roles to existing security, "delete" removes user/roles from existing
 * pAdminNames: sets the given names up with admin rights (read,write,delete all)
@@ -86,7 +86,7 @@ The couch.securedb function sets the "\_security" document for the specified dat
 * pMemberNames: sets the given names up with member rights (read, write documents/read design documents)
 * pMemberRoles: sets the given user roles up with member rights (read, write documents/read design documents)
 
-####`couch.adduser(pURL,pUser,pPass,pOptions,pAddDB)`
+#### `couch.adduser(pURL,pUser,pPass,pOptions,pAddDB)`
 The couch.adduser function inserts a new record into the "\_users" database, optionally creates a database for the user, and sets the new user as the admin and member (which makes that user the only one who can access it).
 * pUsername: Username of the person signing up.
 * pPassword: Password for the account
@@ -94,11 +94,11 @@ The couch.adduser function inserts a new record into the "\_users" database, opt
 * pAddDB: if true, adds a database with the user's name and secures it
 * Note:  only an admin can create a user
 
-####`couch.peruserDB(pUsername)`
+#### `couch.peruserDB(pUsername)`
 Requires "couchperuser" to be installed (https://github.com/etrepum/couchperuser)
 The couch.peruserDB function returns the database name associated with the username specified.
 
-###Authentication: 
+### Authentication: 
 if the CouchDB URL requires authentication, it can be achieved in one of two ways:
 
 1. Include the username and password as part of the URL, for example:
@@ -122,7 +122,7 @@ if the CouchDB URL requires authentication, it can be achieved in one of two way
    	* `put theCookie into pOptions["authval"]`
 		* `put "cookie" into pOptions["authtype"]`
 
-###Adding Attachments
+### Adding Attachments
 	* Files can be attached to documents inline or through the standalone API
 	* In order to properly view a document online (e.g. - through a CouchApp) the proper MIME-Type needs to be specified
 	* To use the standalone API:
@@ -137,13 +137,13 @@ if the CouchDB URL requires authentication, it can be achieved in one of two way
 		* Use the options" pOptions["attachments"] with a seperate key for each file
 		* If the document exists, the entire document needs to be reuploaded
 
-###Return Format
+### Return Format
 	* include pOptions["format"] with "array", "rawjson" or "prettyjson" for the return format
 	* the stack can have a customProperty called "preferredFormat" which can be one of those three values,
 	* if pOptions["format"] is blank, then "preferredFormat" will be used
 	* if neither has a value, then "array" will be used
 
-###To-Do List (Extra functions)
+### To-Do List (Extra functions)
 - Couch based message queueing system
 - Daybed Toolbox
 - More backendian services
